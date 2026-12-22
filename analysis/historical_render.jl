@@ -1,6 +1,6 @@
 # The monthly means of the historical run `<name>`, from its run directory as
 #
-#     julia --project=<NumericalEarthScripts.jl> historical_render.jl <name>
+#     julia --project=<this repository> <this repository>/analysis/historical_render.jl <name>
 #
 # the last month with the global mean SST and the sea-ice extent of every month in `<name>_monthly.png`, and every month
 # in `<name>_monthly.mp4`. The maps are in the index space of the ORCA grid, but for the land's own field on the land's

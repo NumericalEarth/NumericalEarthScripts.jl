@@ -6,15 +6,15 @@
 #SBATCH --time=06:00:00
 #SBATCH --output=%x-%j.out
 
-# One Slurm job of the historical run `<name>.jl` (the partition and the GPU are ORCD's), submitted from its run
+# One Slurm job of the historical run `experiments/<name>.jl` (the partition and the GPU are ORCD's), submitted from its run
 # directory as
 #
-#     SCRIPTS=<this repository> sbatch --job-name=<name> <this repository>/historical.sbatch
+#     REPOSITORY=<this repository> sbatch --job-name=<name> <this repository>/launch/historical.sbatch
 #
 # with Julia 1.12, `JULIA` (default `julia +1.12`): on 1.13 the coupler's flux kernel does not compile for the GPU. The
 # run stops an hour before the job's time limit, checkpoints, and submits the next job, which picks it up.
 
-scripts=$SCRIPTS
+repository=$REPOSITORY
 julia=${JULIA:-julia +1.12}
 
 export JULIA_NUM_THREADS=$SLURM_CPUS_PER_TASK
@@ -24,9 +24,9 @@ export WALL_TIME_LIMIT=$(( 5 * 3600 ))
 
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader
 
-$julia --project=$scripts -e 'using Pkg; Pkg.precompile()'
-$julia --project=$scripts $scripts/$SLURM_JOB_NAME.jl
+$julia --project=$repository -e 'using Pkg; Pkg.precompile()'
+$julia --project=$repository $repository/experiments/$SLURM_JOB_NAME.jl
 
 if grep -q "exceeds wall time limit" $SLURM_JOB_NAME-$SLURM_JOB_ID.out; then
-    sbatch --job-name=$SLURM_JOB_NAME $scripts/historical.sbatch
+    sbatch --job-name=$SLURM_JOB_NAME $repository/launch/historical.sbatch
 fi

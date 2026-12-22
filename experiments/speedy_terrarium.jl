@@ -10,13 +10,13 @@ arch       = CUDA.functional() ? Oceananigans.GPU() : Oceananigans.CPU()
 start_date = DateTime(1980, 1, 1)
 stop_date  = DateTime(2015, 1, 1)
 
-include("ocean_sea_ice.jl")
-include("speedy_atmosphere.jl")
+include("../components/ocean_sea_ice.jl")
+include("../components/speedy_atmosphere.jl")
 
 land_rings = spectral_grid.grid
-include("terrarium_land.jl")
+include("../components/terrarium_land.jl")
 
 earth_model = EarthSystemModel((; atmosphere, land, sea_ice, ocean))
 
 Δt = 20minutes
-include("historical_simulation.jl")
+include("../components/historical_simulation.jl")

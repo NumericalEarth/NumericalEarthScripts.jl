@@ -4,3 +4,5 @@
 *.png
 *.out
 render/
+Manifest.toml
+!media/*.png
