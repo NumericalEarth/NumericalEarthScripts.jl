@@ -3115,7 +3115,7 @@ version = "0.1.1"
 [[deps.Terrarium]]
 deps = ["Adapt", "ConstructionBase", "DataStructures", "Dates", "DocStringExtensions", "DomainSets", "Downloads", "Flatten", "FreezeCurves", "Interpolations", "IntervalSets", "KernelAbstractions", "ModelParameters", "Oceananigans", "Pkg", "ProgressMeter", "RingGrids", "RootSolvers", "SpeedyWeatherInternals", "Thermodynamics", "Unitful"]
 git-tree-sha1 = "c68579900812a9b7fec6c72696220c7c0ab28c28"
-repo-rev = "ss/oceananigans-0.120-v0.1"
+repo-rev = "main"
 repo-url = "https://github.com/NumericalEarth/Terrarium.jl"
 uuid = "80418d68-07fa-499d-ae2b-c12e531f5cd8"
 version = "0.2.1+DEV"

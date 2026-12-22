@@ -26,7 +26,7 @@ Breeze = {url = "https://github.com/NumericalEarth/Breeze.jl", rev = "main"}
 ClimaSeaIce = {url = "https://github.com/CliMA/ClimaSeaIce.jl", rev = "ss/bump-oceananigans"}
 NumericalEarth = {url = "https://github.com/NumericalEarth/NumericalEarth.jl", rev = "ss/generic-coupler"}
 Oceananigans = {url = "https://github.com/CliMA/Oceananigans.jl", rev = "main"}
-Terrarium = {url = "https://github.com/NumericalEarth/Terrarium.jl", rev = "ss/oceananigans-0.120-v0.1"}
+Terrarium = {url = "https://github.com/NumericalEarth/Terrarium.jl", rev = "main"}
 
 [compat]
 Breeze = "0.15.6"

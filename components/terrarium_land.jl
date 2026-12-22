@@ -15,7 +15,7 @@ surface_temperature.data .-= 273.15
 @assert dayofyear(start_date) == 1
 
 leaf_area_index_asset = ERA5LandLeafAreaIndex(Terrarium.N72)
-leaf_area_index_data  = Array(Terrarium.load_asset(leaf_area_index_asset, "lai_hv"; NF = Float64, fill_value = 0.0))
+leaf_area_index_data  = Float64.(Array(Terrarium.load_asset(leaf_area_index_asset, "lai_hv"; NF = Float64, fill_value = 0.0)))
 leaf_area_index_data  = reshape(leaf_area_index_data, :, size(leaf_area_index_data, 3))
 leaf_area_index_rings = RingGrids.Field(leaf_area_index_data, Terrarium.native_grid(leaf_area_index_asset))
 leaf_area_index_rings = RingGrids.interpolate(land_rings, Oceananigans.Architectures.on_architecture(arch, leaf_area_index_rings))
