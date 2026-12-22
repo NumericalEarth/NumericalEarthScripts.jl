@@ -1,0 +1,6 @@
+*.jld2
+*.nc
+*.mp4
+*.png
+*.out
+render/
